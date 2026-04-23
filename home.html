@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Love ❤️</title>
+
+    <style>
+        body {
+            background: #ffb6c1;
+            text-align: center;
+            font-family: Arial;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        #yes, #yes2 { 
+            background: green; 
+            color: white; 
+        }
+
+        .heart {
+            position: fixed;
+            color: red;
+            pointer-events: none;
+            animation: float 8s linear forwards;
+            will-change: transform;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100vh); }
+        }
+
+        #typing {
+            font-size: 20px;
+            color: darkred;
+        }
+
+        #hint {
+            font-size: 14px;
+            color: gray;
+        }
+
+        #surprise {
+            display: none;
+            font-size: 22px;
+            color: purple;
+            margin-top: 20px;
+        }
+
+        #popup {
+            display:none;
+            position:fixed;
+            top:10%;
+            left:50%;
+            transform: translateX(-50%);
+            background:white;
+            padding:20px;
+            border-radius:15px;
+            width:320px;
+            max-height:70vh;
+            overflow-y:auto;
+        }
+
+        #memoryBox {
+            margin-top:30px;
+            font-size:18px;
+            color:darkblue;
+        }
+
+        #memoryHint {
+            color: gray;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Hi My Love ❤️</h1>
+
+    <!-- 💌 Popup -->
+    <div id="popup">
+        <h2>💌 A Letter For You</h2>
+        <h3 style="color:hotpink;">A Special Message for You 💖</h3>
+        <p>
+        Hey my love ❤️<br><br>
+        You really mean a lot to me.<br>
+        No matter how much we fight, you never stop caring… ❤️<br><br>
+        Even when you’re busy, you still make time for me.<br><br>
+        I’m really proud of you, my swimmer 🏊‍♂️❤️<br><br>
+        Thank you for always choosing me.<br><br>
+        I’m lucky to have you 💖
+	Your sweetest girlfriend Swarali 🫂🫂💜💜
+        </p>
+        <button onclick="closePopup()">Close 💖</button>
+    </div>
+
+    <p id="typing"></p>
+
+    <p>Will you always stay with me? 💖</p>
+    <p id="hint">(Tap YES 💖)</p>
+
+    <button id="yes" onclick="yesClicked()">Yes 😍</button>
+
+    <h2 id="timer"></h2>
+
+    <!-- 🎁 Surprise -->
+    <br>
+    <button onclick="showSurprise()">Click for Surprise 🎁</button>
+
+    <div id="surprise">
+        I Love You So Much ❤️😘<br><br>
+        Did you like my small surprise?? 💖<br><br>
+        <button id="yes2" onclick="finalYes()">Yes 😍</button>
+    </div>
+
+    <!-- 🎵 Music -->
+    <br>
+    <button onclick="pauseMusic()">⏸ Pause Music</button>
+
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- 📅 Memories -->
+    <h2>📅 Special Dates</h2>
+    <p id="memoryHint">(Tap again & again to see all memories 💖)</p>
+
+    <button onclick="showNextMemory()">Tap again 💖</button>
+    <button onclick="resetMemories()">Replay from start 🔁</button>
+
+    <div id="memoryBox"></div>
+
+    <script>
+
+        window.onload = function() {
+            setTimeout(() => {
+                document.getElementById("popup").style.display = "block";
+            }, 1500);
+
+            // 👇 first memory auto show
+            setTimeout(() => {
+                showNextMemory();
+            }, 2500);
+        }
+
+        function closePopup() {
+            document.getElementById("popup").style.display = "none";
+        }
+
+        var music = document.getElementById("music");
+
+        function yesClicked() {
+            music.play();
+            alert("I knew it 😘❤️");
+        }
+
+        function finalYes() {
+            alert("Awwww I love you more ❤️😘");
+        }
+
+        function pauseMusic() {
+            music.pause();
+        }
+
+        // Typing
+        var text = "I love you forever ❤️";
+        var i = 0;
+
+        function typing() {
+            if (i < text.length) {
+                document.getElementById("typing").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typing, 100);
+            }
+        }
+        typing();
+
+        // Countdown
+        var targetDate = new Date("Feb 14, 2027").getTime();
+
+        setInterval(function() {
+            var now = new Date().getTime();
+            var diff = targetDate - now;
+            var days = Math.floor(diff / (1000*60*60*24));
+
+            document.getElementById("timer").innerHTML =
+                "Days until our special day 💕: " + days;
+        }, 1000);
+
+        // Hearts
+        var heartCount = 0;
+        var maxHearts = 15;
+
+        setInterval(function() {
+            if (heartCount >= maxHearts) return;
+
+            var heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.bottom = "0px";
+            heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+            document.body.appendChild(heart);
+            heartCount++;
+
+            setTimeout(() => {
+                heart.remove();
+                heartCount--;
+            }, 8000);
+
+        }, 600);
+
+        function showSurprise() {
+            document.getElementById("surprise").style.display = "block";
+        }
+
+        // 💖 Memories loop
+        var memories = [
+            "💑 First Meet: 12 April 2026 ❤️",
+            "💍 First Proposal: 16 April 2026 😍",
+            "🤝 First Hand Hold: 20 April 2026 😄",
+            "🤗 First Hug: 21 April 2026 💕",
+            "💋 First Kiss: 21 April 2026 ✨"
+        ];
+
+        var memoryIndex = 0;
+
+        function showNextMemory() {
+            document.getElementById("memoryBox").innerHTML = memories[memoryIndex];
+            memoryIndex = (memoryIndex + 1) % memories.length;
+        }
+
+        function resetMemories() {
+            memoryIndex = 0;
+            document.getElementById("memoryBox").innerHTML = "💖 Starting again from the beginning...";
+        }
+
+    </script>
+
+</body>
+</html>
